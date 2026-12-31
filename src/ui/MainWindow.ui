@@ -1,0 +1,1502 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>A9 Wi-Fi 摄像头本地客户端</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="rootLayout" stretch="3,0,1">
+    <property name="spacing">
+     <number>6</number>
+    </property>
+    <property name="leftMargin">
+     <number>6</number>
+    </property>
+    <property name="topMargin">
+     <number>6</number>
+    </property>
+    <property name="rightMargin">
+     <number>6</number>
+    </property>
+    <property name="bottomMargin">
+     <number>6</number>
+    </property>
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayout">
+      <property name="leftMargin">
+       <number>6</number>
+      </property>
+      <property name="topMargin">
+       <number>6</number>
+      </property>
+      <property name="rightMargin">
+       <number>6</number>
+      </property>
+      <property name="bottomMargin">
+       <number>6</number>
+      </property>
+      <item>
+       <widget class="QSplitter" name="splitterMain">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <widget class="VideoWidget" name="videoWidget" native="true">
+         <property name="minimumSize">
+          <size>
+           <width>640</width>
+           <height>480</height>
+          </size>
+         </property>
+        </widget>
+        <widget class="QWidget" name="rightContainer" native="true">
+         <property name="minimumSize">
+          <size>
+           <width>440</width>
+           <height>0</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>580</width>
+           <height>16777215</height>
+          </size>
+         </property>
+         <layout class="QVBoxLayout" name="rightVBox">
+          <property name="spacing">
+           <number>4</number>
+          </property>
+          <property name="leftMargin">
+           <number>2</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <layout class="QHBoxLayout" name="chBar">
+            <item>
+             <widget class="QLabel" name="lblGlobalCh">
+              <property name="text">
+               <string>全局通道(f1):</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSpinBox" name="channelSpin">
+              <property name="toolTip">
+               <string>用于所有带 channel (field 1) 字段的 IPC 请求，单目摄像头默认 0</string>
+              </property>
+              <property name="prefix">
+               <string>ch=</string>
+              </property>
+              <property name="maximum">
+               <number>16</number>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="chSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnViewSkillMain">
+              <property name="enabled">
+               <bool>false</bool>
+              </property>
+              <property name="text">
+               <string>查看能力表</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QTabWidget" name="rightTabs">
+            <property name="currentIndex">
+             <number>0</number>
+            </property>
+            <widget class="QWidget" name="tabAv">
+             <attribute name="title">
+              <string>连接与音视频</string>
+             </attribute>
+             <layout class="QVBoxLayout" name="tabAvOuter">
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <widget class="QScrollArea" name="scrollAv">
+                <property name="frameShape">
+                 <enum>QFrame::NoFrame</enum>
+                </property>
+                <property name="widgetResizable">
+                 <bool>true</bool>
+                </property>
+                <widget class="QWidget" name="scrollAvContents">
+                 <property name="geometry">
+                  <rect>
+                   <x>0</x>
+                   <y>0</y>
+                   <width>469</width>
+                   <height>527</height>
+                  </rect>
+                 </property>
+                 <layout class="QVBoxLayout" name="avRootLayout">
+                  <property name="spacing">
+                   <number>8</number>
+                  </property>
+                  <item>
+                   <widget class="QGroupBox" name="grpConn">
+                    <property name="title">
+                     <string>设备发现与连接</string>
+                    </property>
+                    <layout class="QFormLayout" name="connForm">
+                     <item row="0" column="0">
+                      <widget class="QLabel" name="lblPrekey">
+                       <property name="text">
+                        <string>PreKey:</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="0" column="1">
+                      <widget class="QLineEdit" name="prekeyEdit">
+                       <property name="text">
+                        <string>A2r0i1m1a2M0a1x6toriQue</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="1" column="0">
+                      <widget class="QLabel" name="lblDirectIp">
+                       <property name="text">
+                        <string>探测 IP:</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="1" column="1">
+                      <widget class="QLineEdit" name="ipEdit">
+                       <property name="text">
+                        <string>192.168.9.252</string>
+                       </property>
+                       <property name="placeholderText">
+                        <string>留空仅广播，AP 默认 192.168.9.252</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="2" column="0">
+                      <widget class="QLabel" name="lblDevList">
+                       <property name="text">
+                        <string>设备列表:</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="2" column="1">
+                      <layout class="QHBoxLayout" name="discRow">
+                       <item>
+                        <widget class="QComboBox" name="deviceCombo"/>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btnDiscover">
+                         <property name="text">
+                          <string>搜索 [2600]</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                     <item row="3" column="0" colspan="2">
+                      <layout class="QHBoxLayout" name="connBtnRow">
+                       <item>
+                        <widget class="QPushButton" name="btnConnect">
+                         <property name="minimumSize">
+                          <size>
+                           <width>0</width>
+                           <height>0</height>
+                          </size>
+                         </property>
+                         <property name="text">
+                          <string>开始直播 [2650]</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btnHello">
+                         <property name="text">
+                          <string>握手 [106]</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btnPing">
+                         <property name="text">
+                          <string>心跳 [107]</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                     <item row="4" column="0" colspan="2">
+                      <widget class="QLabel" name="lblCameraInfo">
+                       <property name="text">
+                        <string>状态: 未连接</string>
+                       </property>
+                       <property name="wordWrap">
+                        <bool>true</bool>
+                       </property>
+                      </widget>
+                     </item>
+                    </layout>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QGroupBox" name="grpRec">
+                    <property name="title">
+                     <string>本地拍照与录像 (AVI)</string>
+                    </property>
+                    <layout class="QVBoxLayout" name="recLayout">
+                     <item>
+                      <layout class="QHBoxLayout" name="dirRow">
+                       <item>
+                        <widget class="QLineEdit" name="saveDirEdit"/>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btnBrowseDir">
+                         <property name="text">
+                          <string>选择...</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btnOpenDir">
+                         <property name="text">
+                          <string>打开</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                     <item>
+                      <layout class="QHBoxLayout" name="capRow">
+                       <item>
+                        <widget class="QPushButton" name="btnSnapshot">
+                         <property name="minimumSize">
+                          <size>
+                           <width>0</width>
+                           <height>0</height>
+                          </size>
+                         </property>
+                         <property name="text">
+                          <string>本地拍照 (JPEG)</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btnRecord">
+                         <property name="minimumSize">
+                          <size>
+                           <width>0</width>
+                           <height>0</height>
+                          </size>
+                         </property>
+                         <property name="text">
+                          <string>本地录制 (AVI)</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                     <item>
+                      <widget class="QLabel" name="lblRecStatus">
+                       <property name="text">
+                        <string>录像状态: 空闲</string>
+                       </property>
+                      </widget>
+                     </item>
+                    </layout>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QGroupBox" name="grpAv">
+                    <property name="title">
+                     <string>实时音视频与通道控制</string>
+                    </property>
+                    <layout class="QVBoxLayout" name="avBox">
+                     <item>
+                      <layout class="QHBoxLayout" name="vidRow" stretch="1,1,1,1">
+                       <item>
+                        <widget class="QPushButton" name="btnVidPlay">
+                         <property name="text">
+                          <string>开视频 [2610]</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btnVidPause">
+                         <property name="text">
+                          <string>停视频 [2611]</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btnAudPlay">
+                         <property name="text">
+                          <string>开音频 [2614]</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btnAudPause">
+                         <property name="text">
+                          <string>停音频 [2615]</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                     <item>
+                      <layout class="QHBoxLayout" name="talkRow" stretch="1,1,1,1">
+                       <item>
+                        <widget class="QPushButton" name="btnTalkPlay">
+                         <property name="text">
+                          <string>开对讲 [2616]</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btnTalkPause">
+                         <property name="text">
+                          <string>停对讲 [2617]</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btnSnapDev">
+                         <property name="text">
+                          <string>设备截图 [2663]</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btnChanState">
+                         <property name="text">
+                          <string>通道状态 [2667]</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                     <item>
+                      <widget class="QWidget" name="resWidget" native="true">
+                       <layout class="QHBoxLayout" name="resRow">
+                        <property name="leftMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="topMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="rightMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="bottomMargin">
+                         <number>0</number>
+                        </property>
+                        <item>
+                         <widget class="QComboBox" name="resCombo"/>
+                        </item>
+                        <item>
+                         <widget class="QSpinBox" name="speedSpin">
+                          <property name="toolTip">
+                           <string>field 3 (speed)，0 表示不传</string>
+                          </property>
+                          <property name="prefix">
+                           <string>spd=</string>
+                          </property>
+                          <property name="maximum">
+                           <number>16</number>
+                          </property>
+                         </widget>
+                        </item>
+                        <item>
+                         <widget class="QPushButton" name="btnRes">
+                          <property name="text">
+                           <string>设画质 [2612]</string>
+                          </property>
+                         </widget>
+                        </item>
+                       </layout>
+                      </widget>
+                     </item>
+                     <item>
+                      <layout class="QHBoxLayout" name="flipRow">
+                       <item>
+                        <widget class="QWidget" name="flipSetW" native="true">
+                         <layout class="QHBoxLayout" name="flipSetL">
+                          <property name="leftMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="topMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="rightMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="bottomMargin">
+                           <number>0</number>
+                          </property>
+                          <item>
+                           <widget class="QComboBox" name="flipCombo"/>
+                          </item>
+                          <item>
+                           <widget class="QPushButton" name="btnFlipSet">
+                            <property name="text">
+                             <string>设翻转 [2613]</string>
+                            </property>
+                           </widget>
+                          </item>
+                         </layout>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btnFlipGet">
+                         <property name="text">
+                          <string>查翻转 [2649]</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                     <item>
+                      <widget class="QWidget" name="chanW" native="true">
+                       <layout class="QHBoxLayout" name="chanRow">
+                        <property name="leftMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="topMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="rightMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="bottomMargin">
+                         <number>0</number>
+                        </property>
+                        <item>
+                         <widget class="QLineEdit" name="chanEdit">
+                          <property name="text">
+                           <string>0</string>
+                          </property>
+                          <property name="placeholderText">
+                           <string>通道列表，如 0 或 0,1</string>
+                          </property>
+                         </widget>
+                        </item>
+                        <item>
+                         <widget class="QPushButton" name="btnChanChange">
+                          <property name="text">
+                           <string>切换视频通道 [2668]</string>
+                          </property>
+                         </widget>
+                        </item>
+                       </layout>
+                      </widget>
+                     </item>
+                    </layout>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="avSpacer">
+                    <property name="orientation">
+                     <enum>Qt::Vertical</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>20</width>
+                      <height>20</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                 </layout>
+                </widget>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+            <widget class="QWidget" name="tabTf">
+             <attribute name="title">
+              <string>TF卡与回放</string>
+             </attribute>
+             <layout class="QVBoxLayout" name="tabTfOuter">
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <widget class="QScrollArea" name="scrollTf">
+                <property name="frameShape">
+                 <enum>QFrame::NoFrame</enum>
+                </property>
+                <property name="widgetResizable">
+                 <bool>true</bool>
+                </property>
+                <widget class="QWidget" name="scrollTfContents">
+                 <property name="geometry">
+                  <rect>
+                   <x>0</x>
+                   <y>-23</y>
+                   <width>455</width>
+                   <height>550</height>
+                  </rect>
+                 </property>
+                 <layout class="QVBoxLayout" name="tfRootLayout">
+                  <property name="spacing">
+                   <number>8</number>
+                  </property>
+                  <item>
+                   <widget class="QGroupBox" name="grpSd">
+                    <property name="title">
+                     <string>TF 卡存储管理</string>
+                    </property>
+                    <layout class="QVBoxLayout" name="sdVBox">
+                     <item>
+                      <layout class="QHBoxLayout" name="sdRow">
+                       <item>
+                        <widget class="QPushButton" name="btnSdInfo">
+                         <property name="text">
+                          <string>查TF卡状态 [2653]</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btnSdFormat">
+                         <property name="styleSheet">
+                          <string notr="true">color: #a32020;</string>
+                         </property>
+                         <property name="text">
+                          <string>格式化TF卡 [2654]</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                    </layout>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QGroupBox" name="grpHist">
+                    <property name="title">
+                     <string>TF 卡历史录像查询与回放</string>
+                    </property>
+                    <layout class="QVBoxLayout" name="histBox">
+                     <item>
+                      <layout class="QHBoxLayout" name="horizontalLayout_4" stretch="1,1">
+                       <property name="topMargin">
+                        <number>0</number>
+                       </property>
+                       <item>
+                        <widget class="QTableWidget" name="histTable">
+                         <property name="minimumSize">
+                          <size>
+                           <width>0</width>
+                           <height>0</height>
+                          </size>
+                         </property>
+                         <property name="maximumSize">
+                          <size>
+                           <width>16777215</width>
+                           <height>160</height>
+                          </size>
+                         </property>
+                         <property name="toolTip">
+                          <string>单击选中录像填充参数，双击立即停止实时流并回放该段历史录像</string>
+                         </property>
+                         <property name="verticalScrollBarPolicy">
+                          <enum>Qt::ScrollBarAlwaysOn</enum>
+                         </property>
+                         <property name="editTriggers">
+                          <set>QAbstractItemView::NoEditTriggers</set>
+                         </property>
+                         <property name="alternatingRowColors">
+                          <bool>true</bool>
+                         </property>
+                         <property name="selectionMode">
+                          <enum>QAbstractItemView::SingleSelection</enum>
+                         </property>
+                         <property name="selectionBehavior">
+                          <enum>QAbstractItemView::SelectRows</enum>
+                         </property>
+                         <property name="columnCount">
+                          <number>1</number>
+                         </property>
+                         <attribute name="horizontalHeaderStretchLastSection">
+                          <bool>true</bool>
+                         </attribute>
+                         <column>
+                          <property name="text">
+                           <string>开始时间</string>
+                          </property>
+                         </column>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QLabel" name="lblThumPreview">
+                         <property name="sizePolicy">
+                          <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                           <horstretch>0</horstretch>
+                           <verstretch>0</verstretch>
+                          </sizepolicy>
+                         </property>
+                         <property name="minimumSize">
+                          <size>
+                           <width>0</width>
+                           <height>0</height>
+                          </size>
+                         </property>
+                         <property name="maximumSize">
+                          <size>
+                           <width>16777215</width>
+                           <height>16777215</height>
+                          </size>
+                         </property>
+                         <property name="styleSheet">
+                          <string notr="true">QLabel { background: #16181d; color: #8c96a6; border: 1px solid #3c3c3c; border-radius: 4px; padding: 4px; font-size: 11px; }</string>
+                         </property>
+                         <property name="text">
+                          <string>缩略图预览区：选中录像点击「取缩略图 [2627]」在此显示</string>
+                         </property>
+                         <property name="alignment">
+                          <set>Qt::AlignCenter</set>
+                         </property>
+                         <property name="wordWrap">
+                          <bool>true</bool>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                     <item>
+                      <layout class="QGridLayout" name="gridLayout_2" columnstretch="1,1,1">
+                       <property name="rightMargin">
+                        <number>10</number>
+                       </property>
+                       <property name="bottomMargin">
+                        <number>10</number>
+                       </property>
+                       <item row="0" column="0">
+                        <widget class="QSpinBox" name="yearSpin">
+                         <property name="prefix">
+                          <string>年=</string>
+                         </property>
+                         <property name="minimum">
+                          <number>2000</number>
+                         </property>
+                         <property name="maximum">
+                          <number>2100</number>
+                         </property>
+                         <property name="value">
+                          <number>2026</number>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="7" column="0" colspan="3">
+                        <widget class="QProgressBar" name="dlProgressBar">
+                         <property name="value">
+                          <number>0</number>
+                         </property>
+                         <property name="alignment">
+                          <set>Qt::AlignCenter</set>
+                         </property>
+                         <property name="format">
+                          <string>导出录像: %p%</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="3" column="0">
+                        <widget class="QLabel" name="lblThumFid">
+                         <property name="text">
+                          <string>thum_fid(f4):</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="6" column="0">
+                        <widget class="QPushButton" name="btnThum">
+                         <property name="sizePolicy">
+                          <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                           <horstretch>0</horstretch>
+                           <verstretch>0</verstretch>
+                          </sizepolicy>
+                         </property>
+                         <property name="text">
+                          <string>取缩略图 [2627]</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="3" column="1" colspan="2">
+                        <widget class="QLineEdit" name="tfThumFidEdit">
+                         <property name="text">
+                          <string>0</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="5" column="0">
+                        <widget class="QPushButton" name="btnHistPlay">
+                         <property name="sizePolicy">
+                          <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                           <horstretch>0</horstretch>
+                           <verstretch>0</verstretch>
+                          </sizepolicy>
+                         </property>
+                         <property name="text">
+                          <string>回放播放 [2625]</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="6" column="2">
+                        <widget class="QPushButton" name="btnCancelDl">
+                         <property name="sizePolicy">
+                          <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                           <horstretch>0</horstretch>
+                           <verstretch>0</verstretch>
+                          </sizepolicy>
+                         </property>
+                         <property name="text">
+                          <string>停止并保存</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="2" column="0">
+                        <widget class="QLabel" name="lblFid">
+                         <property name="text">
+                          <string>file_id(f3/f4):</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="0" column="1">
+                        <widget class="QSpinBox" name="monthSpin">
+                         <property name="prefix">
+                          <string>月=</string>
+                         </property>
+                         <property name="minimum">
+                          <number>1</number>
+                         </property>
+                         <property name="maximum">
+                          <number>12</number>
+                         </property>
+                         <property name="value">
+                          <number>12</number>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="5" column="2">
+                        <widget class="QPushButton" name="btnHistExport">
+                         <property name="sizePolicy">
+                          <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                           <horstretch>0</horstretch>
+                           <verstretch>0</verstretch>
+                          </sizepolicy>
+                         </property>
+                         <property name="toolTip">
+                          <string>基于 2625 历史回放流一键自动暂停直播、录制整段 TF 卡录像并封装保存为本地 AVI 视频</string>
+                         </property>
+                         <property name="text">
+                          <string>一键导出</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="4" column="0">
+                        <widget class="QLabel" name="lblStartTs">
+                         <property name="text">
+                          <string>start_time(f4/f8):</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="4" column="1" colspan="2">
+                        <widget class="QLineEdit" name="tfStartTimeEdit">
+                         <property name="text">
+                          <string>0</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="6" column="1">
+                        <widget class="QPushButton" name="btnHistDel">
+                         <property name="sizePolicy">
+                          <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                           <horstretch>0</horstretch>
+                           <verstretch>0</verstretch>
+                          </sizepolicy>
+                         </property>
+                         <property name="styleSheet">
+                          <string notr="true">color: #a32020;</string>
+                         </property>
+                         <property name="text">
+                          <string>删除录像 [2628]</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="5" column="1">
+                        <widget class="QPushButton" name="btnHistPause">
+                         <property name="sizePolicy">
+                          <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                           <horstretch>0</horstretch>
+                           <verstretch>0</verstretch>
+                          </sizepolicy>
+                         </property>
+                         <property name="text">
+                          <string>回放暂停 [2626]</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="0" column="2">
+                        <widget class="QPushButton" name="btnDays">
+                         <property name="sizePolicy">
+                          <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                           <horstretch>0</horstretch>
+                           <verstretch>0</verstretch>
+                          </sizepolicy>
+                         </property>
+                         <property name="text">
+                          <string>查有录像日期 [2623]</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="2" column="1" colspan="2">
+                        <widget class="QLineEdit" name="tfFileIdEdit">
+                         <property name="text">
+                          <string>0</string>
+                         </property>
+                         <property name="placeholderText">
+                          <string>64位 file_id (2628支持逗号分隔多个)</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="1" column="2">
+                        <widget class="QPushButton" name="btnDayList">
+                         <property name="sizePolicy">
+                          <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                           <horstretch>0</horstretch>
+                           <verstretch>0</verstretch>
+                          </sizepolicy>
+                         </property>
+                         <property name="text">
+                          <string>查当日列表 [2624]</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="1" column="0" colspan="2">
+                        <widget class="QComboBox" name="daysCombo"/>
+                       </item>
+                      </layout>
+                     </item>
+                    </layout>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="tfSpacer">
+                    <property name="orientation">
+                     <enum>Qt::Vertical</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>20</width>
+                      <height>20</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                 </layout>
+                </widget>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+            <widget class="QWidget" name="tabHw">
+             <attribute name="title">
+              <string>硬件与告警</string>
+             </attribute>
+             <layout class="QVBoxLayout" name="tabHwOuter">
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <widget class="QScrollArea" name="scrollHw">
+                <property name="frameShape">
+                 <enum>QFrame::NoFrame</enum>
+                </property>
+                <property name="widgetResizable">
+                 <bool>true</bool>
+                </property>
+                <widget class="QWidget" name="scrollHwContents">
+                 <property name="geometry">
+                  <rect>
+                   <x>0</x>
+                   <y>0</y>
+                   <width>469</width>
+                   <height>527</height>
+                  </rect>
+                 </property>
+                 <layout class="QVBoxLayout" name="hwRootLayout">
+                  <property name="spacing">
+                   <number>8</number>
+                  </property>
+                  <item>
+                   <widget class="QGroupBox" name="grpSys">
+                    <property name="title">
+                     <string>系统配置、时间与维护</string>
+                    </property>
+                    <layout class="QVBoxLayout" name="sysBox">
+                     <item>
+                      <layout class="QHBoxLayout" name="sysRow1" stretch="1,1,1">
+                       <item>
+                        <widget class="QPushButton" name="btnCfgGet">
+                         <property name="text">
+                          <string>综合配置 [2630]</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btnTimeGet">
+                         <property name="text">
+                          <string>查时间 [2632]</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btnTimeSet">
+                         <property name="text">
+                          <string>同步本机时间 [2631]</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                     <item>
+                      <layout class="QHBoxLayout" name="sysRow2" stretch="1,1,1">
+                       <item>
+                        <widget class="QPushButton" name="btnReboot">
+                         <property name="styleSheet">
+                          <string notr="true">color: #a32020;</string>
+                         </property>
+                         <property name="text">
+                          <string>重启设备 [2647]</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btnReset">
+                         <property name="styleSheet">
+                          <string notr="true">color: #a32020;</string>
+                         </property>
+                         <property name="text">
+                          <string>恢复出厂 [2648]</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btnOta">
+                         <property name="text">
+                          <string>OTA通知 [2670]</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                    </layout>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QGroupBox" name="grpNet">
+                    <property name="title">
+                     <string>Wi-Fi 与网络配置</string>
+                    </property>
+                    <layout class="QVBoxLayout" name="netBox">
+                     <item>
+                      <layout class="QHBoxLayout" name="netRow1">
+                       <item>
+                        <widget class="QPushButton" name="btnWifiAp">
+                         <property name="text">
+                          <string>扫Wi-Fi [2601]</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btnWifiGet">
+                         <property name="text">
+                          <string>查Wi-Fi [2603]</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btnNetInfo">
+                         <property name="text">
+                          <string>网络信息 [2685]</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                     <item>
+                      <widget class="QWidget" name="wifiSetW" native="true">
+                       <layout class="QHBoxLayout" name="wifiSetL" stretch="1,1,1">
+                        <property name="leftMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="topMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="rightMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="bottomMargin">
+                         <number>0</number>
+                        </property>
+                        <item>
+                         <widget class="QLineEdit" name="ssidEdit">
+                          <property name="placeholderText">
+                           <string>SSID</string>
+                          </property>
+                         </widget>
+                        </item>
+                        <item>
+                         <widget class="QLineEdit" name="pwdEdit">
+                          <property name="placeholderText">
+                           <string>密码</string>
+                          </property>
+                         </widget>
+                        </item>
+                        <item>
+                         <layout class="QHBoxLayout" name="horizontalLayout_2">
+                          <property name="topMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="rightMargin">
+                           <number>0</number>
+                          </property>
+                          <item>
+                           <widget class="QLineEdit" name="ccEdit">
+                            <property name="maximumSize">
+                             <size>
+                              <width>44</width>
+                              <height>16777215</height>
+                             </size>
+                            </property>
+                            <property name="text">
+                             <string>CN</string>
+                            </property>
+                            <property name="placeholderText">
+                             <string>地区</string>
+                            </property>
+                           </widget>
+                          </item>
+                          <item>
+                           <widget class="QPushButton" name="btnWifiSet">
+                            <property name="text">
+                             <string>配网 [2602]</string>
+                            </property>
+                           </widget>
+                          </item>
+                         </layout>
+                        </item>
+                       </layout>
+                      </widget>
+                     </item>
+                    </layout>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QGroupBox" name="grpHw">
+                    <property name="title">
+                     <string>硬件参数设置</string>
+                    </property>
+                    <layout class="QVBoxLayout" name="hwBox">
+                     <item>
+                      <layout class="QHBoxLayout" name="irRow" stretch="2,1">
+                       <item>
+                        <widget class="QWidget" name="irSetW" native="true">
+                         <layout class="QHBoxLayout" name="irSetL">
+                          <property name="leftMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="topMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="rightMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="bottomMargin">
+                           <number>0</number>
+                          </property>
+                          <item>
+                           <widget class="QSpinBox" name="irSpin">
+                            <property name="prefix">
+                             <string>模式=</string>
+                            </property>
+                            <property name="minimum">
+                             <number>1</number>
+                            </property>
+                            <property name="maximum">
+                             <number>3</number>
+                            </property>
+                            <property name="value">
+                             <number>1</number>
+                            </property>
+                           </widget>
+                          </item>
+                          <item>
+                           <widget class="QPushButton" name="btnIrSet">
+                            <property name="text">
+                             <string>设夜视 [2635]</string>
+                            </property>
+                           </widget>
+                          </item>
+                         </layout>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btnIrGet">
+                         <property name="text">
+                          <string>查夜视 [2636]</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                     <item>
+                      <layout class="QHBoxLayout" name="ledRow" stretch="2,1">
+                       <item>
+                        <widget class="QWidget" name="ledSetW" native="true">
+                         <layout class="QHBoxLayout" name="ledSetL">
+                          <property name="leftMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="topMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="rightMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="bottomMargin">
+                           <number>0</number>
+                          </property>
+                          <item>
+                           <widget class="QSpinBox" name="ledSpin">
+                            <property name="prefix">
+                             <string>灯=</string>
+                            </property>
+                            <property name="maximum">
+                             <number>2</number>
+                            </property>
+                            <property name="value">
+                             <number>1</number>
+                            </property>
+                           </widget>
+                          </item>
+                          <item>
+                           <widget class="QPushButton" name="btnLedSet">
+                            <property name="text">
+                             <string>设指示灯 [2633]</string>
+                            </property>
+                           </widget>
+                          </item>
+                         </layout>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btnLedGet">
+                         <property name="text">
+                          <string>查指示灯 [2634]</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                     <item>
+                      <layout class="QHBoxLayout" name="secRow" stretch="2,1">
+                       <item>
+                        <widget class="QWidget" name="secSetW" native="true">
+                         <layout class="QHBoxLayout" name="secSetL">
+                          <property name="leftMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="topMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="rightMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="bottomMargin">
+                           <number>0</number>
+                          </property>
+                          <item>
+                           <widget class="QSpinBox" name="secSpin">
+                            <property name="prefix">
+                             <string>隐私=</string>
+                            </property>
+                            <property name="maximum">
+                             <number>1</number>
+                            </property>
+                           </widget>
+                          </item>
+                          <item>
+                           <widget class="QPushButton" name="btnSecSet">
+                            <property name="text">
+                             <string>设隐私 [2637]</string>
+                            </property>
+                           </widget>
+                          </item>
+                         </layout>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btnSecGet">
+                         <property name="text">
+                          <string>查隐私 [2638]</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                     <item>
+                      <layout class="QHBoxLayout" name="volRow" stretch="2,1">
+                       <item>
+                        <widget class="QWidget" name="volSetW" native="true">
+                         <layout class="QHBoxLayout" name="volSetL">
+                          <property name="leftMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="topMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="rightMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="bottomMargin">
+                           <number>0</number>
+                          </property>
+                          <item>
+                           <widget class="QSpinBox" name="volSpin">
+                            <property name="prefix">
+                             <string>音量=</string>
+                            </property>
+                            <property name="maximum">
+                             <number>100</number>
+                            </property>
+                            <property name="value">
+                             <number>50</number>
+                            </property>
+                           </widget>
+                          </item>
+                          <item>
+                           <widget class="QPushButton" name="btnVolSet">
+                            <property name="text">
+                             <string>设音量 [2657]</string>
+                            </property>
+                           </widget>
+                          </item>
+                         </layout>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btnVolGet">
+                         <property name="text">
+                          <string>查音量 [2660]</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                     <item>
+                      <layout class="QHBoxLayout" name="freqRow" stretch="2,1">
+                       <item>
+                        <widget class="QWidget" name="freqSetW" native="true">
+                         <layout class="QHBoxLayout" name="freqSetL">
+                          <property name="leftMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="topMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="rightMargin">
+                           <number>0</number>
+                          </property>
+                          <property name="bottomMargin">
+                           <number>0</number>
+                          </property>
+                          <item>
+                           <widget class="QSpinBox" name="freqSpin">
+                            <property name="prefix">
+                             <string>Hz=</string>
+                            </property>
+                            <property name="minimum">
+                             <number>50</number>
+                            </property>
+                            <property name="maximum">
+                             <number>60</number>
+                            </property>
+                            <property name="value">
+                             <number>50</number>
+                            </property>
+                           </widget>
+                          </item>
+                          <item>
+                           <widget class="QPushButton" name="btnFreqSet">
+                            <property name="text">
+                             <string>设抗闪烁 [2658]</string>
+                            </property>
+                           </widget>
+                          </item>
+                         </layout>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="btnFreqGet">
+                         <property name="text">
+                          <string>查抗闪烁 [2659]</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                    </layout>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="hwSpacer">
+                    <property name="orientation">
+                     <enum>Qt::Vertical</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>20</width>
+                      <height>20</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                 </layout>
+                </widget>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="logBar">
+      <item>
+       <widget class="QLabel" name="lblLogTitle">
+        <property name="text">
+         <string>协议与通信日志:</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="logSpacer">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnClearLog">
+        <property name="text">
+         <string>清空日志</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QPlainTextEdit" name="logEdit">
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>160</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>16777215</width>
+        <height>155</height>
+       </size>
+      </property>
+      <property name="readOnly">
+       <bool>true</bool>
+      </property>
+      <property name="maximumBlockCount">
+       <number>1200</number>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>VideoWidget</class>
+   <extends>QWidget</extends>
+   <header>ui/VideoWidget.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>
