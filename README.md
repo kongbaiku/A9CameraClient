@@ -1,6 +1,6 @@
 # A9CameraClient (Qt 5.14.2)
 
-基于 Qt 5.14.2 (C++14, qmake) 编写的 Linklemo / XCThings A9（Beken BK7252N）Wi-Fi 摄像头本地桌面客户端，**零外部第三方库依赖**（内置纯 C++ AES-256-CBC、RFC 1951/1952 Gzip/DEFLATE 解压器与 RIFF AVI MJPEG 封装器）。本版本标志着项目阶段性完结，已涵盖该型摄像头局域网发现、实时预览、录像录制、TF 卡全天历史检索、缩略图预览、回放控制、一键导出及硬件参数配置等全部实机可用功能。
+基于 Qt 5.14.2 (C++14, qmake) 编写的 Linklemo / XCThings A9（Beken BK7252N）Wi-Fi 摄像头本地桌面客户端，**零外部第三方库依赖**（内置纯 C++ AES-256-CBC、RFC 1951/1952 Gzip/DEFLATE 解压器与 RIFF AVI MJPEG 封装器）。已涵盖该型摄像头局域网发现、实时预览、录像录制、TF 卡全天历史检索、缩略图预览、回放控制、一键导出及硬件参数配置等全部实机可用功能。
 
 ---
 
